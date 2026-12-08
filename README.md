@@ -8,6 +8,10 @@ A personal C++ concurrency and systems-programming repository focused on buildin
 
 ```text
 Threads C++/
+├── interview-prep/
+│   ├── threads-concurrency.md            # Famous C++ threads, atomics, lock-free & HFT interview Q&As
+│   ├── implementing-linux-commands-cpp.md # Implement grep, ls, cat, tail, wc, find, cp/mv & shell in C++
+│   └── linux-commands-systems.md         # Frequent Linux command-writing, debugging & kernel interview Q&As
 ├── t1.cpp                        # Parallel odd/even sum timing with std::thread
 ├── ways-to-thread-creation.cpp   # 5 ways to launch std::thread (fn ptr, lambda, functor, member fns)
 ├── join.cpp                      # Thread joining & joinable() safety checks
@@ -101,6 +105,24 @@ Measure everything rigorously; never optimize blindly.
 - [ ] Profile cache misses and branch mispredictions using `perf stat`
 - [ ] Build a minimal **Limit Order Book** (price-time priority, add/cancel/modify/match) and benchmark p99/p99.9 latency
 - [ ] Parse a simulated binary market-data feed (e.g., simplified ITCH messages) zero-copy into the order book
+
+### Interview Prep Practice
+- [ ] Code from scratch without references: Bounded Blocking Queue, Writer-Preferred RWLock, Thread Pool, and SPSC Ring Buffer
+- [ ] Solve classic concurrency problems (`Print in Order`, `FooBar Alternately`, `Building H2O`, `Dining Philosophers`)
+- [ ] Practice Linux command-writing drills (`grep`, `awk`, `sed`, `find`, `xargs`, `lsof`, `ss`, `tcpdump`, `perf`) on real log files
+- [ ] Implement Linux CLI tools in C++ (POSIX + multithreading): `cat`, `ls -l/-R`, multithreaded `grep`, `tail -n/-f`, map-reduce `wc`, `find`, and a mini-shell with pipes
+
+---
+
+## Famous Interview Questions (HFT & Top Tech Companies)
+
+Dedicated, revision-ready question banks live in [`interview-prep/`](interview-prep/):
+
+| Guide | What's Inside |
+| :--- | :--- |
+| **[C++ Threads, Concurrency & HFT Questions](interview-prep/threads-concurrency.md)** | `volatile` vs `std::atomic`, C++ memory orderings (`relaxed` / `acquire-release` / `seq_cst`), false sharing & `alignas(64)`, ABA problem, Meyers' singleton trap, `std::shared_ptr` thread safety, plus full C++20 coding solutions for **Bounded Blocking Queue**, **RWLock**, **Dining Philosophers**, **Thread Pool**, **SPSC Ring Buffer**, and **TTAS Spinlock**. |
+| **[Implementing Linux Commands in C++](interview-prep/implementing-linux-commands-cpp.md)** | POSIX & multithreaded C++ implementations + interview follow-ups for **`cat`** (`read`/`write`, `sendfile`), **`ls`** (`opendir`/`readdir`/`lstat`, parallel `-R`), **`grep`** (streaming, `mmap`, thread pool), **`tail -n` / `tail -f`** (backward block seeking, `inotify`), **`wc`** (map-reduce with chunk-boundary word-split fix), **`find`**, **`cp`/`mv`**, and a **mini shell** (`fork`/`execvp`/`pipe`/`dup2`). |
+| **[Linux Commands, Troubleshooting & Kernel Questions](interview-prep/linux-commands-systems.md)** | Frequent command-writing one-liners (`grep`, `awk`, `sed`, `find`, `xargs`, log IP/status pipelines), production debugging (`df` vs `du` deleted open files via `lsof +L1`, `ss`, `tcpdump`, `dmesg` OOM killer, `strace`, `perf`), and Linux internals (`fork`/`execve`, zombies vs orphans, `epoll` vs `select`/`poll`, `futex`, huge pages, zero-copy & kernel bypass). |
 
 ---
 
